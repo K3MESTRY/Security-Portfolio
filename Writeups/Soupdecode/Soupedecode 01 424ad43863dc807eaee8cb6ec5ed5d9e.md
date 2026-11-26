@@ -321,4 +321,4 @@ C:\Windows\system32>type c:\users\administrator\desktop\root.txt
 27cb2be302c388d63d27c86bfdd5f56a
 
 ```
-
+And there's the root flag. This box definitely presented some challenges and made me think. overall, it had a lot of great learning curves.  
