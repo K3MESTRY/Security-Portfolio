@@ -322,4 +322,3 @@ C:\Windows\system32>type c:\users\administrator\desktop\root.txt
 
 ```
 
-BOX owned.
