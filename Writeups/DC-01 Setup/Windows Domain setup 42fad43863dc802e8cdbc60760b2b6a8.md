@@ -441,3 +441,5 @@ SID               : S-1-5-21-2500431820-2974079669-3011775925-1109
 ```
 
 All tests have passed and DC-01 is now running. Next I will be creating DC-02 and enabling replication with DC-01.
+
+After this a Windows update caused the server to hang and become unresponsive. Troubleshooting steps can be found here ->  <a href="https://github.com/K3MESTRY/Security-Portfolio/blob/main/Writeups/DC-01%20Setup/DC-01%20Restart%20Hang/DC-01%20Troubelshooting%20430ad43863dc80b499f8f9b3984fa9f9.md">DC-01 Troubleshooting</a>
