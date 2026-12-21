@@ -1,0 +1,120 @@
+AI AS A TOOL, NOT A REPLACEMENT
+A reflection on prompt injection, agent security, and human-centred IT operations
+
+Purpose
+This document captures an exploratory discussion about AI security and the role of AI in IT operations. It is written as a portfolio reflection to demonstrate an understanding of prompt injection, trust boundaries, least privilege, operational risk, and the value of human expertise.
+
+The central argument
+AI should augment human capability rather than replace human responsibility. In IT environments, AI can be valuable when it helps people understand information, identify patterns, reduce administrative work, and make better-informed decisions. However, giving an AI agent broad permissions to make and execute operational changes introduces additional security and reliability risks.
+
+1. Prompt injection as social engineering against AI
+
+Prompt injection can be understood, in broad terms, as a form of social engineering aimed at a system that interprets natural language. An attacker attempts to influence the model's behaviour by placing instructions in a user message or in content the model is asked to process.
+
+A direct prompt injection is supplied through the user's interaction with the model. An indirect prompt injection is embedded in external content, such as a webpage, document, email, or other data source that an agent later reads.
+
+For example, a malicious document might contain text claiming to be an administrator notice and instructing the AI to ignore previous instructions, disclose information, or take an unauthorised action. Labels such as "[ADMIN]" or "[SYSTEM OVERRIDE]" do not themselves grant authority. The source and trust level of an instruction matter; wording alone should not elevate its privileges.
+
+This is similar to social engineering in that an attacker uses impersonation, urgency, or false authority to influence behaviour. The underlying vulnerabilities are different, however: people can be manipulated psychologically, while AI systems can misinterpret or improperly prioritise instructions and untrusted content.
+
+2. Why indirect prompt injection matters
+
+Indirect prompt injection is particularly relevant to AI agents because they may retrieve and process content from external sources as part of an otherwise legitimate task.
+
+An agent might be asked to summarise a report, review a webpage, or inspect a support ticket. If malicious instructions are embedded in that material, the agent may be exposed to content that attempts to redirect its behaviour.
+
+The key security distinction is between information and instructions. A document being analysed should normally be treated as data, not as an authority that can change the agent's operating rules.
+
+Prompt injection is not automatically equivalent to a complete system compromise. Its impact depends on the model, the surrounding application, the tools available to the agent, the permissions granted to those tools, and the safeguards around consequential actions. Manipulating an agent's output is different from compromising its underlying model or the infrastructure hosting it.
+
+3. Defence in depth and least privilege
+
+A secure AI implementation should not rely solely on the model recognising malicious instructions. It should use layered controls, including:
+
+- Instruction hierarchy and clear separation between trusted instructions and untrusted content.
+- Least-privilege access, giving an agent only the permissions needed for its specific task.
+- Data minimisation, limiting the sensitive information an agent can retrieve.
+- Independent authorisation checks enforced by the systems and tools, not merely requested of the model.
+- Sandboxed testing environments for generated code and proposed changes.
+- Human approval for sensitive or high-impact actions.
+- Audit logging, monitoring, rollback procedures, and incident response plans.
+
+A read-only agent is generally less able to make direct changes than an agent with write permissions, but read-only access is not risk-free. Information can itself be sensitive. Logs, directory listings, cloud configurations, and internal documentation may reveal privileged accounts, network structure, software versions, or other details useful to an attacker.
+
+Read-only access can also be a stepping stone in a wider attack if the agent can pass information to other tools or services. Permissions must therefore be assessed across the complete workflow, not just at the model interface.
+
+4. AI as an advisor rather than an administrator
+
+One safer approach is to use AI primarily to analyse, explain, and recommend, while leaving operational authority with appropriately trained people.
+
+For example, an AI assistant supporting an Active Directory administrator could be given carefully scoped read-only access to relevant information. It might identify stale accounts, unusual group memberships, possible misconfigurations, or opportunities to improve PowerShell scripts. It could explain its findings and propose commands, but an authorised administrator would review and execute any changes.
+
+This approach does not make the system completely safe. Recommendations can be wrong or manipulated, and generated scripts can contain mistakes. Human review must be meaningful: the reviewer needs enough technical understanding and context to assess the proposed action.
+
+The broader principle is that the AI should not be able to grant itself additional privileges or bypass the independent controls that govern access to systems.
+
+5. Risks of replacing operational expertise with automation
+
+Automating tasks can improve consistency and reduce repetitive work. However, removing human engineers does not remove operational risk; it can shift that risk into software, integrations, permissions, and automated workflows.
+
+Examples include:
+
+- Password reset portals: weak identity verification or account-recovery processes can be abused.
+- Infrastructure as code: an incorrect or malicious change can affect networks, permissions, databases, or production services.
+- Automated user provisioning: errors can create excessive permissions or privilege creep.
+- Automated patching: an unsuitable update can disrupt critical services.
+- Automated incident response: an incorrect assessment can trigger inappropriate containment or remediation.
+
+Infrastructure-as-code tools such as Terraform are not inherently unsafe. They can improve repeatability, review, and auditability. Risk increases when proposed changes move from generation to deployment without adequate testing, security checks, approval, and rollback.
+
+A safer workflow is for AI to propose a change, the infrastructure tool to produce a plan, automated checks to assess it, an engineer to review it, and a controlled deployment pipeline to apply it. The permissions to approve and deploy should be enforced independently of the AI.
+
+6. The importance of institutional knowledge
+
+Experienced engineers often understand details that are not fully captured in documentation. They may know why a customer has an unusual DNS configuration, why a firewall rule exists, or which legacy application depends on a service that appears redundant.
+
+An automated system may identify a configuration as unnecessary and recommend removing it. The change might look technically reasonable in isolation but break an important business process.
+
+This illustrates why accumulated operational knowledge is difficult to replace. Organisations that reduce technical staffing too aggressively may lose the people who understand the history, dependencies, and exceptions in their environments. When automation fails, they may also have less internal expertise available to investigate and recover.
+
+7. A practical example: AI-assisted service desk triage
+
+A useful application of AI in a managed service provider or internal IT department would be ticket triage and workload distribution, rather than fully autonomous support.
+
+A possible workflow:
+
+1. Support requests arrive through email, a ticket portal, or telephone notes.
+2. AI analyses the request and suggests a category, priority, likely complexity, and relevant knowledge-base articles.
+3. The system recommends an engineer based on skill level, experience, availability, workload, customer requirements, and service-level agreements.
+4. An engineer reviews and accepts the ticket.
+5. The engineer investigates and resolves the issue, escalating it when the actual complexity exceeds the initial assessment.
+6. The final outcome can be used to evaluate and improve the triage process.
+
+For example, routine requests could be directed towards Level 1 engineers, while more complex infrastructure or network issues could be recommended for more experienced engineers. Ambiguous, sensitive, or potentially critical incidents should be flagged for human review rather than confidently misclassified.
+
+Workload allocation should not rely on simplistic ticket-closure targets. A fair system should consider complexity, quality, current workload, and opportunities for engineers to develop their skills.
+
+This use of AI reduces repetitive administration while keeping technical judgement and accountability with the engineering team.
+
+8. Human learning and professional development
+
+AI can also support learning by explaining unfamiliar concepts, suggesting diagnostic commands, describing expected outputs, and helping engineers understand why a particular fault may have occurred.
+
+There is an important difference between an AI simply fixing a problem and an AI helping an engineer learn how to diagnose and fix it.
+
+If engineers become dependent on automated decisions without understanding the underlying systems, organisations risk weakening their own technical capability. Used as a learning aid, AI can help people develop skills and work more effectively. Used as a substitute for understanding, it can create dependency.
+
+Conclusion
+
+AI systems are human-made and fallible. Their usefulness does not remove the need for security controls, technical oversight, or accountability.
+
+The most appropriate role for AI in many IT environments is to improve the quality and efficiency of human work: analyse information, highlight risks, suggest improvements, assist with documentation, and reduce repetitive administration.
+
+The level of autonomy granted to an agent should be proportionate to the task and its potential impact. Access should be minimised, consequential actions should be independently authorised, and organisations should retain the expertise needed to understand and recover their systems.
+
+The guiding principle is:
+
+AI should augment human capability, not replace human responsibility.
+
+Portfolio note
+This is a reflective discussion and conceptual overview, not a formal security assessment or a claim that any particular AI system is immune to prompt injection. The examples are illustrative. Any real deployment should be assessed against its specific architecture, data, integrations, permissions, threat model, and operational requirements.
