@@ -14,6 +14,7 @@ Tools used:
 echo 48bb6e862e54f2a795ffc4e541caed4d > md5.txt
 
 └─$ john  --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt MD5.txt --fork=8
+
 cracked = “easy”
 
 ## SHA1
