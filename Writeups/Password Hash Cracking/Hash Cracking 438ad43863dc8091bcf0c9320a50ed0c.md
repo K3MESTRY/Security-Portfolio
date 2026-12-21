@@ -76,7 +76,7 @@ echo Hash: $6$aReallyHardSalt$6WKUTqzq.UQQmrm0p/T7MPpMbGNnzXPMAXi4bJMl9be.cfi3/q
 
 cracked = “waka99”
 
-HMAC-SHA1
+## HMAC-SHA1
 
 echo e5d8870e5bdd26602cab8dbe07a942c8669e56d6:tryhackme > HMAC.txt
 
