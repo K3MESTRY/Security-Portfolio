@@ -38,6 +38,7 @@ cracked = “letmein”
 echo $2y$12$Dwt1BZj6pcyc3Dy1FWZ5ieeUznr71EeNkJkUlypTsgbX1H68wsRom > bycrypt.txt
 
 └─$ john --format=bcrypt --mask=?l?l?l?l /home/kali/Documents/bycrypt --fork=4
+
 cracked = “bleh”
 
 ## md4
@@ -80,4 +81,5 @@ HMAC-SHA1
 echo e5d8870e5bdd26602cab8dbe07a942c8669e56d6:tryhackme > HMAC.txt
 
 └─$ hashcat -m 160 -a 0 HMAC.txt /usr/share/wordlists/rockyou.txt
+
 cracked = “481616481616”
